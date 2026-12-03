@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Performance Comparison | EduPath AI</title>
+
+    <link rel="stylesheet" href="performance-comparison.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">E</div>
+            <div>
+                <h2>EduPath <span>AI</span></h2>
+                <small>Academic Intelligence</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">⌂ Dashboard</a>
+            <a href="student-performance.html">▥ Student Performance</a>
+            <a href="learning-gap-analyzer.html">◎ Learning Gap Analyzer</a>
+            <a href="study-planner.html">▦ Study Planner</a>
+            <a href="performance-comparison.html" class="active">⇄ Performance Comparison</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h4>Performance Insights</h4>
+                <p>Compare academic results and identify improvement opportunities.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">EduPath AI / Academic Analytics</p>
+                <h1>Student Performance Comparison</h1>
+                <p class="subtitle">
+                    Compare academic progress across exams, subjects and students.
+                </p>
+            </div>
+
+            <span class="demo-status">
+                <span></span> Demo Data
+            </span>
+        </header>
+
+        <!-- FILTERS -->
+        <section class="filter-panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Comparison Settings</h2>
+                    <p>Choose what you want to compare</p>
+                </div>
+            </div>
+
+            <div class="filter-grid">
+
+                <div class="form-group">
+                    <label for="comparisonType">Comparison Type</label>
+                    <select id="comparisonType">
+                        <option value="exams">Exam-wise Comparison</option>
+                        <option value="subjects">Subject-wise Comparison</option>
+                        <option value="students">Student-wise Comparison</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentSelect">Student</label>
+                    <select id="studentSelect">
+                        <option value="Awais">Awais</option>
+                        <option value="Rahul">Rahul</option>
+                        <option value="Priya">Priya</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="examOne">First Exam</label>
+                    <select id="examOne">
+                        <option value="Unit Test 1">Unit Test 1</option>
+                        <option value="Mid Term">Mid Term</option>
+                        <option value="Unit Test 2">Unit Test 2</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="examTwo">Second Exam</label>
+                    <select id="examTwo">
+                        <option value="Mid Term">Mid Term</option>
+                        <option value="Unit Test 2">Unit Test 2</option>
+                        <option value="Final Exam">Final Exam</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="filter-actions">
+                <button class="btn btn-light" id="resetBtn">Reset</button>
+                <button class="btn btn-primary" id="compareBtn">
+                    ⇄ Compare Performance
+                </button>
+            </div>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon purple">▥</span>
+                    <span class="stat-label">First Exam</span>
+                </div>
+                <h2 id="firstAverage">72%</h2>
+                <p id="firstExamLabel">Unit Test 1 Average</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon blue">📈</span>
+                    <span class="stat-label">Second Exam</span>
+                </div>
+                <h2 id="secondAverage">81%</h2>
+                <p id="secondExamLabel">Mid Term Average</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon green">↗</span>
+                    <span class="stat-label">Improvement</span>
+                </div>
+                <h2 id="improvement">+9%</h2>
+                <p>Change in average marks</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon orange">🎯</span>
+                    <span class="stat-label">Best Subject</span>
+                </div>
+                <h2 id="bestSubject">Mathematics</h2>
+                <p id="bestSubjectScore">92% in second exam</p>
+            </article>
+
+        </section>
+
+        <!-- CHARTS -->
+        <section class="charts-grid">
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Subject Performance</h2>
+                        <p>Compare marks across subjects</p>
+                    </div>
+                    <span class="chart-tag">Comparison</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="subjectChart"></canvas>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Performance Trend</h2>
+                        <p>Academic progress across exams</p>
+                    </div>
+                    <span class="chart-tag">Trend</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- AI INSIGHTS -->
+        <section class="panel insights-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>AI Performance Insights</h2>
+                    <p>Analysis based on the selected comparison</p>
+                </div>
+                <span class="insight-badge">✦ Insights</span>
+            </div>
+
+            <div id="insightsContainer" class="insights-grid">
+                <div class="insight-card">
+                    <span class="insight-icon">📈</span>
+                    <div>
+                        <h3>Positive Progress</h3>
+                        <p>Your average score has improved.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLE -->
+        <section class="panel table-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Detailed Comparison</h2>
+                    <p>Subject-wise marks and progress</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>First Exam</th>
+                            <th>Second Exam</th>
+                            <th>Difference</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="comparisonTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>EduPath AI · Academic Analytics</span>
+            <span>Demo results are illustrative, not real student records.</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="performance-comparison.js"></script>
+</body>
+</html>

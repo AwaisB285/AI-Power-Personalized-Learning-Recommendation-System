@@ -1,0 +1,1655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Builder | EduPath AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fc;
+    color: #26344d;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.logo {
+    color: #1765d1;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.back-btn {
+    text-decoration: none;
+    background: #1765d1;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    color: #174f9e;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #65738a;
+    font-size: 15px;
+}
+
+/* AUDIENCE CARDS */
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.audience-card {
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+}
+
+.audience-card:hover {
+    transform: translateY(-5px);
+    border-color: #2878e5;
+}
+
+.audience-card.active {
+    border-color: #1765d1;
+    background: #edf5ff;
+}
+
+.audience-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.audience-card h3 {
+    color: #174f9e;
+    margin-bottom: 10px;
+}
+
+.audience-card p {
+    font-size: 13px;
+    color: #718096;
+    line-height: 1.6;
+}
+
+/* WORKSPACE */
+
+#resumeWorkspace {
+    display: none;
+}
+
+.workspace-heading {
+    margin-bottom: 25px;
+}
+
+.workspace-heading h2 {
+    color: #174f9e;
+    margin-bottom: 8px;
+}
+
+.workspace-heading p {
+    color: #718096;
+}
+
+/* RESUME TEMPLATE SELECTION */
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.template-card {
+    background: #ffffff;
+    border: 2px solid #e0e7f1;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.template-card:hover {
+    border-color: #2878e5;
+    transform: translateY(-4px);
+}
+
+.template-card.active {
+    border-color: #1765d1;
+    background: #f0f6ff;
+}
+
+.template-card h4 {
+    color: #174f9e;
+    margin: 14px 0 6px;
+}
+
+.template-card p {
+    color: #718096;
+    font-size: 13px;
+}
+
+.template-status {
+    display: inline-block;
+    margin-top: 12px;
+    color: #1765d1;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.template-preview {
+    height: 190px;
+    width: 145px;
+    margin: auto;
+    background: white;
+    border: 1px solid #dce3ed;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.preview-name {
+    height: 12px;
+    width: 75%;
+    background: #1765d1;
+    margin-bottom: 4px;
+}
+
+.preview-line {
+    height: 4px;
+    width: 100%;
+    background: #dce3ed;
+}
+
+.preview-line.short {
+    width: 65%;
+}
+
+.preview-heading {
+    height: 6px;
+    width: 55%;
+    background: #1765d1;
+    margin-top: 5px;
+}
+
+.modern-preview {
+    flex-direction: row;
+    padding: 0;
+    gap: 0;
+}
+
+.modern-sidebar {
+    width: 35%;
+    background: #1765d1;
+    height: 100%;
+}
+
+.modern-content {
+    flex: 1;
+    padding: 12px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.student-preview .preview-name {
+    background: #26344d;
+}
+
+.student-preview .preview-heading {
+    background: #26344d;
+}
+
+@media(max-width:750px) {
+    .template-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FORM SECTIONS */
+
+.resume-form {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.section-title {
+    font-size: 20px;
+    color: #1765d1;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e5ebf5;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #40516b;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d9e1ee;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #fbfcff;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #2878e5;
+    box-shadow: 0 0 0 3px rgba(40,120,229,0.09);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* REPEATING ENTRIES */
+
+.entry-card {
+    border: 1px solid #e0e7f1;
+    background: #fbfcff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.entry-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    color: #174f9e;
+    font-weight: 600;
+}
+
+.add-btn {
+    background: #e8f1ff;
+    color: #1765d1;
+    border: 1px solid #bcd5fa;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.add-btn:hover {
+    background: #d8e9ff;
+}
+
+.remove-btn {
+    background: #fff0f0;
+    color: #d33b3b;
+    border: 1px solid #f3caca;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* LIVE RESUME PREVIEW */
+
+.resume-preview {
+    background: white;
+    color: #26344d;
+    max-width: 800px;
+    margin: auto;
+    padding: 40px;
+    border: 1px solid #dce3ed;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    min-height: 500px;
+}
+
+.preview-header {
+    text-align: center;
+    border-bottom: 2px solid #1765d1;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.preview-header h1 {
+    color: #174f9e;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.preview-header p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.preview-section {
+    margin-bottom: 20px;
+}
+
+.preview-section h3 {
+    color: #1765d1;
+    font-size: 15px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #dce3ed;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+.preview-section p,
+.preview-section div {
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.preview-entry {
+    margin-bottom: 12px;
+}
+
+.preview-entry strong {
+    color: #26344d;
+}
+
+@media(max-width:750px) {
+    .resume-preview {
+        padding: 20px;
+    }
+}
+
+/* BOTTOM BUTTONS */
+
+.bottom-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.primary-btn {
+    background: #1765d1;
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: #0f50ac;
+}
+
+.footer {
+    text-align: center;
+    padding: 22px;
+    color: #8491a5;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+    .audience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-form {
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .bottom-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    <div class="logo">EduPath AI</div>
+
+    <a href="dashboard.html" class="back-btn">
+        ← Back to Dashboard
+    </a>
+</header>
+
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <h1>AI Resume Builder</h1>
+        <p>
+            Build a professional resume that highlights your
+            education, skills, projects and experience.
+        </p>
+    </section>
+
+
+    <!-- AUDIENCE SELECTION -->
+
+    <section class="audience-grid">
+
+        <div class="audience-card" id="studentCard"
+             onclick="selectAudience('Student')">
+
+            <div class="audience-icon">🎓</div>
+            <h3>Students</h3>
+
+            <p>
+                Create a student resume highlighting education,
+                academic projects, skills and achievements.
+            </p>
+        </div>
+
+
+        <div class="audience-card" id="fresherCard"
+             onclick="selectAudience('Fresher')">
+
+            <div class="audience-icon">🚀</div>
+            <h3>Freshers</h3>
+
+            <p>
+                Build a job-ready resume highlighting skills,
+                internships, projects and qualifications.
+            </p>
+        </div>
+
+
+        <div class="audience-card" id="experiencedCard"
+             onclick="selectAudience('Experienced Professional')">
+
+            <div class="audience-icon">💼</div>
+            <h3>Experienced Professionals</h3>
+
+            <p>
+                Showcase your professional experience,
+                career achievements and expertise.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- RESUME WORKSPACE -->
+    <!-- Everything below stays hidden until audience selection -->
+
+    <section id="resumeWorkspace">
+
+        <div class="workspace-heading">
+            <h2 id="workspaceTitle">Create Your Resume</h2>
+            <p id="workspaceDescription">
+                Fill in your information to build your resume.
+            </p>
+        </div>
+
+
+<!-- 0. RESUME TEMPLATE SELECTION -->
+
+<section class="resume-form">
+
+    <h3 class="section-title">
+        Choose Your Resume Template
+    </h3>
+
+    <p style="color:#718096; margin-bottom:20px;">
+        Select a professional design for your resume.
+    </p>
+
+    <div class="template-grid">
+
+        <div class="template-card active"
+             onclick="selectTemplate('classic', this)">
+
+            <div class="template-preview classic-preview">
+                <div class="preview-name"></div>
+                <div class="preview-line"></div>
+                <div class="preview-line short"></div>
+                <div class="preview-heading"></div>
+                <div class="preview-line"></div>
+                <div class="preview-line"></div>
+                <div class="preview-heading"></div>
+                <div class="preview-line"></div>
+                <div class="preview-line short"></div>
+            </div>
+
+            <h4>Professional Classic</h4>
+            <p>Clean and ATS-friendly</p>
+
+            <span class="template-status">Selected</span>
+        </div>
+
+
+        <div class="template-card"
+             onclick="selectTemplate('modern', this)">
+
+            <div class="template-preview modern-preview">
+                <div class="modern-sidebar"></div>
+                <div class="modern-content">
+                    <div class="preview-name"></div>
+                    <div class="preview-line"></div>
+                    <div class="preview-heading"></div>
+                    <div class="preview-line"></div>
+                    <div class="preview-line"></div>
+                    <div class="preview-heading"></div>
+                    <div class="preview-line"></div>
+                </div>
+            </div>
+
+            <h4>Modern Professional</h4>
+            <p>Contemporary blue design</p>
+
+            <span class="template-status">Select Template</span>
+        </div>
+
+
+        <div class="template-card"
+             onclick="selectTemplate('student', this)">
+
+            <div class="template-preview student-preview">
+                <div class="preview-name"></div>
+                <div class="preview-line"></div>
+                <div class="preview-heading"></div>
+                <div class="preview-line"></div>
+                <div class="preview-heading"></div>
+                <div class="preview-line"></div>
+                <div class="preview-line short"></div>
+                <div class="preview-heading"></div>
+                <div class="preview-line"></div>
+            </div>
+
+            <h4>Student & Fresher</h4>
+            <p>Education and project focused</p>
+
+            <span class="template-status">Select Template</span>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- 1. PERSONAL INFORMATION -->
+
+        <section class="resume-form">
+
+            <h3 class="section-title">
+                1. Personal Information
+            </h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName"
+                           placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter your phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="location"
+                           placeholder="City, Country">
+                </div>
+
+                <div class="form-group">
+                    <label>LinkedIn Profile</label>
+                    <input type="url" id="linkedin"
+                           placeholder="LinkedIn URL">
+                </div>
+
+                <div class="form-group">
+                    <label>Portfolio / GitHub</label>
+                    <input type="url" id="portfolio"
+                           placeholder="Portfolio or GitHub URL">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Professional Summary</label>
+                    <textarea id="summary"
+                        placeholder="Write a short professional introduction..."></textarea>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 2. EDUCATION -->
+
+        <section class="resume-form">
+
+            <h3 class="section-title">
+                2. Education
+            </h3>
+
+            <div id="educationContainer">
+
+                <div class="entry-card">
+
+                    <div class="entry-heading">
+                        Education Details
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Degree / Qualification</label>
+                            <input type="text"
+                                   placeholder="e.g. B.Tech, B.Sc, Class 12">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Institution Name</label>
+                            <input type="text"
+                                   placeholder="School or College">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Board / University</label>
+                            <input type="text"
+                                   placeholder="Board or University">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Specialization</label>
+                            <input type="text"
+                                   placeholder="e.g. Computer Science">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Passing Year</label>
+                            <input type="text"
+                                   placeholder="e.g. 2027">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Percentage / CGPA</label>
+                            <input type="text"
+                                   placeholder="Enter your grade">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="button" class="add-btn"
+                    onclick="addEntry('educationContainer','education')">
+                + Add Education
+            </button>
+
+        </section>
+
+
+        <!-- 3. WORK EXPERIENCE -->
+
+        <section class="resume-form">
+
+            <h3 class="section-title">
+                3. Work Experience & Internships
+            </h3>
+
+            <div id="experienceContainer">
+
+                <div class="entry-card">
+
+                    <div class="entry-heading">
+                        Experience Details
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Job Title / Role</label>
+                            <input type="text"
+                                   placeholder="e.g. Software Developer">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <input type="text"
+                                   placeholder="Company name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Employment Type</label>
+                            <select>
+                                <option value="">Select type</option>
+                                <option>Full-time</option>
+                                <option>Part-time</option>
+                                <option>Internship</option>
+                                <option>Freelance</option>
+                                <option>Self-employed</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Work Location</label>
+                            <input type="text"
+                                   placeholder="City or Remote">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="month">
+                        </div>
+
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="month">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Responsibilities & Achievements</label>
+                            <textarea
+                                placeholder="Describe your responsibilities and achievements..."></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="button" class="add-btn"
+                    onclick="addEntry('experienceContainer','experience')">
+                + Add Experience
+            </button>
+
+        </section>
+
+
+        <!-- 4. SKILLS -->
+
+        <section class="resume-form">
+
+            <h3 class="section-title">
+                4. Skills & Technical Expertise
+            </h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Technical Skills</label>
+                    <textarea id="technicalSkills"
+                        placeholder="Python, Java, HTML, CSS..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Soft Skills</label>
+                    <textarea id="softSkills"
+                        placeholder="Communication, Leadership, Teamwork..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Tools & Technologies</label>
+                    <textarea id="toolsSkills"
+                        placeholder="VS Code, Excel, Jupyter Notebook..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Languages Known</label>
+                    <textarea id="languages"
+                        placeholder="English, Hindi, Bengali..."></textarea>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 5. PROJECTS -->
+
+        <section class="resume-form">
+
+            <h3 class="section-title">
+                5. Projects
+            </h3>
+
+            <div id="projectsContainer">
+
+                <div class="entry-card">
+
+                    <div class="entry-heading">
+                        Project Details
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Project Title</label>
+                            <input type="text"
+                                   placeholder="Enter project name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Technologies Used</label>
+                            <input type="text"
+                                   placeholder="Python, HTML, CSS...">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Project Description</label>
+                            <textarea
+                                placeholder="Describe your project..."></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Project Link</label>
+                            <input type="url"
+                                   placeholder="GitHub or live project URL">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="button" class="add-btn"
+                    onclick="addEntry('projectsContainer','project')">
+                + Add Project
+            </button>
+
+        </section>
+
+
+        <!-- 6. CERTIFICATIONS -->
+
+        <section class="resume-form">
+
+            <h3 class="section-title">
+                6. Certifications
+            </h3>
+
+            <div id="certificationsContainer">
+
+                <div class="entry-card">
+
+                    <div class="entry-heading">
+                        Certification Details
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Certification Name</label>
+                            <input type="text"
+                                   placeholder="Certification name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Issuing Organization</label>
+                            <input type="text"
+                                   placeholder="Organization name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Completion Year</label>
+                            <input type="text"
+                                   placeholder="e.g. 2026">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Credential URL</label>
+                            <input type="url"
+                                   placeholder="Certificate link">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="button" class="add-btn"
+                    onclick="addEntry('certificationsContainer','certification')">
+                + Add Certification
+            </button>
+
+        </section>
+
+
+        <!-- 7. ACHIEVEMENTS -->
+
+        <section class="resume-form">
+
+            <h3 class="section-title">
+                7. Achievements & Awards
+            </h3>
+
+            <div id="achievementsContainer">
+
+                <div class="entry-card">
+
+                    <div class="entry-heading">
+                        Achievement Details
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Achievement Title</label>
+                            <input type="text"
+                                   placeholder="Achievement or award">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Organization</label>
+                            <input type="text"
+                                   placeholder="Organization name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Year</label>
+                            <input type="text"
+                                   placeholder="e.g. 2026">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text"
+                                   placeholder="Short description">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="button" class="add-btn"
+                    onclick="addEntry('achievementsContainer','achievement')">
+                + Add Achievement
+            </button>
+
+        </section>
+
+
+<!-- LIVE RESUME PREVIEW -->
+
+<section class="resume-form" id="livePreviewSection">
+
+    <h3 class="section-title">Live Resume Preview</h3>
+
+    <p style="color:#718096; margin-bottom:20px;">
+        Your resume preview will update as you enter your information.
+    </p>
+
+    <div id="resumePreview" class="resume-preview">
+
+        <div class="preview-header">
+            <h1 id="previewName">Your Name</h1>
+            <p id="previewContact">Email | Phone | Location</p>
+            <p id="previewLinks"></p>
+        </div>
+
+        <div class="preview-section">
+            <h3>Professional Summary</h3>
+            <p id="previewSummary">Your professional summary will appear here.</p>
+        </div>
+
+        <div class="preview-section">
+            <h3>Education</h3>
+            <div id="previewEducation">Your education details will appear here.</div>
+        </div>
+
+        <div class="preview-section">
+            <h3>Experience</h3>
+            <div id="previewExperience">Your experience details will appear here.</div>
+        </div>
+
+        <div class="preview-section">
+            <h3>Skills</h3>
+            <p id="previewSkills">Your skills will appear here.</p>
+        </div>
+
+        <div class="preview-section">
+            <h3>Projects</h3>
+            <div id="previewProjects">Your projects will appear here.</div>
+        </div>
+
+        <div class="preview-section">
+            <h3>Certifications</h3>
+            <div id="previewCertifications">Your certifications will appear here.</div>
+        </div>
+
+        <div class="preview-section">
+            <h3>Achievements</h3>
+            <div id="previewAchievements">Your achievements will appear here.</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- BOTTOM ACTIONS -->
+
+        <div class="bottom-actions">
+
+            <a href="dashboard.html" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+            <button type="button" class="primary-btn"
+                    onclick="alert('Resume information form completed. Resume preview and download will be added in the next step.')">
+                Save Resume Information
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    © 2026 EduPath AI · Intelligent Academic Guidance System
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* RESUME TEMPLATE SELECTION */
+
+let selectedTemplate = "classic";
+
+function selectTemplate(template, card) {
+
+    selectedTemplate = template;
+
+    const cards = document.querySelectorAll(".template-card");
+
+    cards.forEach(function(item) {
+
+        item.classList.remove("active");
+
+        item.querySelector(".template-status").textContent =
+            "Select Template";
+
+    });
+
+    card.classList.add("active");
+
+    card.querySelector(".template-status").textContent =
+        "Selected";
+
+}
+
+/* AUDIENCE SELECTION */
+
+function selectAudience(audience) {
+
+    const workspace = document.getElementById("resumeWorkspace");
+
+    const title = document.getElementById("workspaceTitle");
+    const description = document.getElementById("workspaceDescription");
+
+    const cards = document.querySelectorAll(".audience-card");
+
+    cards.forEach(function(card) {
+        card.classList.remove("active");
+    });
+
+    if (audience === "Student") {
+        document.getElementById("studentCard").classList.add("active");
+
+        title.textContent = "Student Resume Builder";
+        description.textContent =
+            "Highlight your education, academic projects, skills and achievements.";
+    }
+
+    else if (audience === "Fresher") {
+        document.getElementById("fresherCard").classList.add("active");
+
+        title.textContent = "Fresher Resume Builder";
+        description.textContent =
+            "Create a job-ready resume highlighting your skills, projects and qualifications.";
+    }
+
+    else {
+        document.getElementById("experiencedCard").classList.add("active");
+
+        title.textContent = "Professional Resume Builder";
+        description.textContent =
+            "Showcase your professional experience, achievements and expertise.";
+    }
+
+    workspace.style.display = "block";
+
+    workspace.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+/* ADD REPEATING FORM ENTRIES */
+
+const entryTemplates = {
+
+    education: `
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Degree / Qualification</label>
+                <input type="text" placeholder="e.g. B.Tech, B.Sc, Class 12">
+            </div>
+
+            <div class="form-group">
+                <label>Institution Name</label>
+                <input type="text" placeholder="School or College">
+            </div>
+
+            <div class="form-group">
+                <label>Board / University</label>
+                <input type="text" placeholder="Board or University">
+            </div>
+
+            <div class="form-group">
+                <label>Specialization</label>
+                <input type="text" placeholder="e.g. Computer Science">
+            </div>
+
+            <div class="form-group">
+                <label>Passing Year</label>
+                <input type="text" placeholder="e.g. 2027">
+            </div>
+
+            <div class="form-group">
+                <label>Percentage / CGPA</label>
+                <input type="text" placeholder="Enter your grade">
+            </div>
+        </div>
+    `,
+
+    experience: `
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Job Title / Role</label>
+                <input type="text" placeholder="Job title">
+            </div>
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" placeholder="Company name">
+            </div>
+
+            <div class="form-group">
+                <label>Employment Type</label>
+                <select>
+                    <option value="">Select type</option>
+                    <option>Full-time</option>
+                    <option>Part-time</option>
+                    <option>Internship</option>
+                    <option>Freelance</option>
+                    <option>Self-employed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Work Location</label>
+                <input type="text" placeholder="City or Remote">
+            </div>
+
+            <div class="form-group">
+                <label>Start Date</label>
+                <input type="month">
+            </div>
+
+            <div class="form-group">
+                <label>End Date</label>
+                <input type="month">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Responsibilities & Achievements</label>
+                <textarea placeholder="Describe your responsibilities..."></textarea>
+            </div>
+        </div>
+    `,
+
+    project: `
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Project Title</label>
+                <input type="text" placeholder="Project name">
+            </div>
+
+            <div class="form-group">
+                <label>Technologies Used</label>
+                <input type="text" placeholder="Python, HTML, CSS...">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Project Description</label>
+                <textarea placeholder="Describe your project..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Project Link</label>
+                <input type="url" placeholder="GitHub or live project URL">
+            </div>
+        </div>
+    `,
+
+    certification: `
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Certification Name</label>
+                <input type="text" placeholder="Certification name">
+            </div>
+
+            <div class="form-group">
+                <label>Issuing Organization</label>
+                <input type="text" placeholder="Organization name">
+            </div>
+
+            <div class="form-group">
+                <label>Completion Year</label>
+                <input type="text" placeholder="e.g. 2026">
+            </div>
+
+            <div class="form-group">
+                <label>Credential URL</label>
+                <input type="url" placeholder="Certificate link">
+            </div>
+        </div>
+    `,
+
+    achievement: `
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Achievement Title</label>
+                <input type="text" placeholder="Achievement or award">
+            </div>
+
+            <div class="form-group">
+                <label>Organization</label>
+                <input type="text" placeholder="Organization name">
+            </div>
+
+            <div class="form-group">
+                <label>Year</label>
+                <input type="text" placeholder="e.g. 2026">
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" placeholder="Short description">
+            </div>
+        </div>
+    `
+};
+
+
+function addEntry(containerId, type) {
+
+    const container = document.getElementById(containerId);
+
+    const entry = document.createElement("div");
+
+    entry.className = "entry-card";
+
+    const heading = type.charAt(0).toUpperCase() + type.slice(1);
+
+    entry.innerHTML = `
+        <div class="entry-heading">
+            ${heading} Details
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="this.closest('.entry-card').remove()">
+                Remove
+            </button>
+        </div>
+
+        ${entryTemplates[type]}
+    `;
+
+    container.appendChild(entry);
+}
+
+/* LIVE RESUME PREVIEW */
+
+function getValue(id) {
+    const element = document.getElementById(id);
+    return element ? element.value.trim() : "";
+}
+
+function displayValue(value, fallback) {
+    return value || fallback;
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+    });
+}
+
+function getEntries(containerId) {
+    const container = document.getElementById(containerId);
+
+    return Array.from(container.querySelectorAll(".entry-card"));
+}
+
+function updateEntries(containerId, fields, emptyMessage) {
+    const entries = getEntries(containerId);
+
+    const html = entries.map(function(entry) {
+
+        const values = fields.map(function(field) {
+            const element = entry.querySelector(field);
+            return element ? element.value.trim() : "";
+        });
+
+        const filledValues = values.filter(Boolean);
+
+        if (!filledValues.length) return "";
+
+        return `
+            <div class="preview-entry">
+                ${filledValues.map(function(value, index) {
+                    return index === 0
+                        ? `<strong>${escapeHTML(value)}</strong><br>`
+                        : `${escapeHTML(value)}<br>`;
+                }).join("")}
+            </div>
+        `;
+
+    }).join("");
+
+    return html || emptyMessage;
+}
+
+function updateResumePreview() {
+
+    /* PERSONAL INFORMATION */
+
+    document.getElementById("previewName").textContent =
+        displayValue(getValue("fullName"), "Your Name");
+
+    const contact = [
+        getValue("email"),
+        getValue("phone"),
+        getValue("location")
+    ].filter(Boolean);
+
+    document.getElementById("previewContact").textContent =
+        contact.length ? contact.join(" | ") : "Email | Phone | Location";
+
+    const links = [
+        getValue("linkedin"),
+        getValue("portfolio")
+    ].filter(Boolean);
+
+    document.getElementById("previewLinks").textContent =
+        links.join(" | ");
+
+    document.getElementById("previewSummary").textContent =
+        displayValue(
+            getValue("summary"),
+            "Your professional summary will appear here."
+        );
+
+
+    /* EDUCATION */
+
+    document.getElementById("previewEducation").innerHTML =
+        updateEntries(
+            "educationContainer",
+            [
+                "input:nth-of-type(1)",
+                "input:nth-of-type(2)",
+                "input:nth-of-type(3)",
+                "input:nth-of-type(4)",
+                "input:nth-of-type(5)",
+                "input:nth-of-type(6)"
+            ],
+            "Your education details will appear here."
+        );
+
+
+    /* EXPERIENCE */
+
+    document.getElementById("previewExperience").innerHTML =
+        updateEntries(
+            "experienceContainer",
+            [
+                "input:nth-of-type(1)",
+                "input:nth-of-type(2)",
+                "select",
+                "input:nth-of-type(3)",
+                "input:nth-of-type(4)",
+                "input:nth-of-type(5)",
+                "textarea"
+            ],
+            "Your experience details will appear here."
+        );
+
+
+    /* SKILLS */
+
+    const skills = [
+        getValue("technicalSkills"),
+        getValue("softSkills"),
+        getValue("toolsSkills"),
+        getValue("languages")
+    ].filter(Boolean);
+
+    document.getElementById("previewSkills").textContent =
+        skills.length ? skills.join(" | ") : "Your skills will appear here.";
+
+
+    /* PROJECTS */
+
+    document.getElementById("previewProjects").innerHTML =
+        updateEntries(
+            "projectsContainer",
+            [
+                "input:nth-of-type(1)",
+                "input:nth-of-type(2)",
+                "textarea",
+                "input:nth-of-type(3)"
+            ],
+            "Your projects will appear here."
+        );
+
+
+    /* CERTIFICATIONS */
+
+    document.getElementById("previewCertifications").innerHTML =
+        updateEntries(
+            "certificationsContainer",
+            [
+                "input:nth-of-type(1)",
+                "input:nth-of-type(2)",
+                "input:nth-of-type(3)",
+                "input:nth-of-type(4)"
+            ],
+            "Your certifications will appear here."
+        );
+
+
+    /* ACHIEVEMENTS */
+
+    document.getElementById("previewAchievements").innerHTML =
+        updateEntries(
+            "achievementsContainer",
+            [
+                "input:nth-of-type(1)",
+                "input:nth-of-type(2)",
+                "input:nth-of-type(3)",
+                "input:nth-of-type(4)"
+            ],
+            "Your achievements will appear here."
+        );
+
+}
+
+
+/* AUTOMATIC UPDATE WHEN TYPING */
+
+document.addEventListener("input", function(event) {
+
+    if (event.target.closest("#resumeWorkspace")) {
+        updateResumePreview();
+    }
+
+});
+
+document.addEventListener("change", function(event) {
+
+    if (event.target.closest("#resumeWorkspace")) {
+        updateResumePreview();
+    }
+
+});
+
+
+/* UPDATE PREVIEW WHEN NEW ENTRY IS ADDED */
+
+const originalAddEntry = addEntry;
+
+addEntry = function(containerId, type) {
+
+    originalAddEntry(containerId, type);
+
+    updateResumePreview();
+
+};
+
+
+/* UPDATE PREVIEW AFTER TEMPLATE SELECTION */
+
+const originalSelectTemplate = selectTemplate;
+
+selectTemplate = function(template, card) {
+
+    originalSelectTemplate(template, card);
+
+    applyResumeTemplate();
+
+};
+
+
+/* APPLY SELECTED TEMPLATE */
+
+function applyResumeTemplate() {
+
+    const preview = document.getElementById("resumePreview");
+
+    preview.classList.remove(
+        "template-classic",
+        "template-modern",
+        "template-student"
+    );
+
+    preview.classList.add("template-" + selectedTemplate);
+
+}
+
+
+/* INITIALIZE PREVIEW */
+
+updateResumePreview();
+applyResumeTemplate();
+
+</script>
+
+</body>
+</html>
